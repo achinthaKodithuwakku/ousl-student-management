@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: ousl-student-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ousl_lab_db?sslmode=require} 
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:changeme}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: ${SHOW_SQL:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  health:
+    db:
+      enabled: true
+
+info:
+  app:
+    name: Student Management System
+    description: OUSL Cloud Computing Student Management REST API
+    version: '@project.version@'
