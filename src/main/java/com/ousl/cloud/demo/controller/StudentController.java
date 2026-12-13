@@ -49,7 +49,7 @@ public class StudentController {
         return ResponseEntity.created(location).body(saved);
     }
 
-    // 2. READ ALL (HTTP GET) -> 200 OK
+    // 2. READ ALL (GET -get all stu. ) -> 200 OK
     @GetMapping
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
